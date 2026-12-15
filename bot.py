@@ -271,7 +271,7 @@ async def ticket_setup(interaction: discord.Interaction):
     
     tekst_ticket = (
         "```ansi\n\u001b[1;37m🎫 PAZDAN COMMUNITY × STWÓRZ TICKETA\u001b[0m\n```\n"
-        "> ❔︲ Masz jakieś **pytanie** do administracji lub potrzebujesz **pomocy**?\n\n"
+        "> ❔︲ Masz jakieś **pytanie** do administracji lub potrzebujesz **pomocy**?\n"
         "> 📃︲ Rozwiń poniższą **listę** i wybierz odpowiedni powód zgłoszenia!"
     )
     
