@@ -472,7 +472,7 @@ async def on_message(message: discord.Message):
 # ==========================================
 if __name__ == "__main__":
     keep_alive()
-    token = os.getenv("MTU4MjE4Mjk5ODU2MzA5NDY5NA.G192w5.LyQbmDyvW3Ew5BVtp36eKxPhkdXBHzUEL1SHnA")
+    token = os.getenv("DISCORD_TOKEN")
 
     if token:
         bot.run(token)
