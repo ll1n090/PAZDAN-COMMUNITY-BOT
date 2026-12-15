@@ -293,7 +293,7 @@ async def on_member_join(member):
     liczba_czlonkow = member.guild.member_count
 
     tekst_powitania = (
-        "```ansi\n\u001b[1;37m🛬 PAZDAN COMMUNITY × PRZYLOTY\u001b[0m\n```\n"
+        "```ansi\n\u001b[1;37m🛬 PAZDAN COMMUNITY × POWITALNIA\u001b[0m\n```\n"
         f"> ❕︲**ᴡɪᴛᴀᴍʏ ɴᴀ sᴇʀᴡᴇʀᴢᴇ, {member.mention}!**\n"
         f"Cieszymy się, że do nas dołączyłeś. Jesteś naszym **{liczba_czlonkow}** użytkownikiem!\n"
         f"> ❕︲Zapoznaj się z naszym regulaminem! Miłej zabawy!"
@@ -303,7 +303,7 @@ async def on_member_join(member):
         description=tekst_powitania,
         color=discord.Color.from_rgb(52, 152, 219)
     )
-    embed.set_footer(text="© 2026 PAZDAN COMMUNITY × Przyloty")
+    embed.set_footer(text="© 2026 PAZDAN COMMUNITY × Powitalnia")
     
     if member.avatar:
         embed.set_thumbnail(url=member.avatar.url)
