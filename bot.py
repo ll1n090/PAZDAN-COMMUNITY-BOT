@@ -313,7 +313,7 @@ async def on_member_join(member):
     await channel.send(embed=embed)
 
 # ==========================================
-# 7. KANAŁ TYLKO SCREENY (ID: 1582179718583685161) - OPCJA B
+# 7. KANAŁ TYLKO SCREENY (ID: 1582179718583685161) + ANTY-SPAM 20s
 # ==========================================
 @bot.event
 async def on_message(message: discord.Message):
@@ -329,15 +329,21 @@ async def on_message(message: discord.Message):
         if not has_image:
             try:
                 await message.delete()
+                # Blokuje pisanie na tym kanale dla tej osoby na 20 sekund
+                await message.channel.set_permissions(message.author, send_messages=False)
                 await message.channel.send(
-                    f"📸 {message.author.mention}, tutaj wrzucamy **wyłącznie screeny**!",
-                    delete_after=2
+                    f"📸 {message.author.mention}, tutaj wrzucamy **wyłącznie screeny**! (Blokada pisania na 20s)",
+                    delete_after=3
                 )
+                await asyncio.sleep(20)
+                # Przywraca domyślne uprawnienia dla tej osoby po 20 sekundach
+                await message.channel.set_permissions(message.author, overwrite=None)
             except discord.Forbidden:
                 pass
             return
 
     await bot.process_commands(message)
+
 
 # ==========================================
 # 8. URUCHOMIENIE BOTA
