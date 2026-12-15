@@ -45,10 +45,10 @@ class VerificationView(discord.ui.View):
         
         if role:
             if role in user.roles:
-                await interaction.response.send_message("<a:Strzalka2:1539571409599070218> Jesteś już zweryfikowany!", ephemeral=True)
+                await interaction.response.send_message("❌ Jesteś już zweryfikowany!", ephemeral=True)
             else:
                 await user.add_roles(role)
-                await interaction.response.send_message("<a:Strzalka2:1539571409599070218> Pomyślnie przeszedłeś weryfikację! Witaj na serwerze! 🎉", ephemeral=True)
+                await interaction.response.send_message("✅ Pomyślnie przeszedłeś weryfikację! Witaj na serwerze! 🎉", ephemeral=True)
         else:
             await interaction.response.send_message("Błąd: Nie znaleziono roli czlonka na serwerze. Powiadom admina!", ephemeral=True)
 
@@ -87,14 +87,14 @@ class HelpModal(discord.ui.Modal, title="Formularz Pomocy"):
         channel_name = f"🎫┃ᴛɪᴄᴋᴇᴛʏ-pomoc-{user.name}"
         ticket_channel = await guild.create_text_channel(name=channel_name, category=category, overwrites=overwrites)
 
-        await interaction.response.send_message(f"<a:Strzalka3:1539590864228061284> Stworzono ticket! Idź do: {ticket_channel.mention}", ephemeral=True)
+        await interaction.response.send_message(f"✅ Stworzono ticket! Idź do: {ticket_channel.mention}", ephemeral=True)
 
         mention_role = ticket_role.mention if ticket_role else "@tickety"
 
         embed = discord.Embed(
             description=f"```ansi\n\u001b[1;37m📞 ┃ Nowe Zgłoszenie Pomocy !\u001b[0m\n```\n"
-                        f"> **<a:Strzalka3:1539590864228061284>︲Opis problemu:**\n{self.problem.value}\n\n"
-                        f"> <a:Strzalka3:1539590864228061284>︲ Administracja zaraz się Tobą zajmie.",
+                        f"> **💬︲Opis problemu:**\n{self.problem.value}\n\n"
+                        f"> ✋🏻︲ Administracja zaraz się Tobą zajmie.",
             color=discord.Color.from_rgb(52, 152, 219)
         )
 
@@ -132,15 +132,15 @@ class QuestionModal(discord.ui.Modal, title="Formularz Pytania"):
         channel_name = f"🎫┃ᴛɪᴄᴋᴇᴛʏ-pytanie-{user.name}"
         ticket_channel = await guild.create_text_channel(name=channel_name, category=category, overwrites=overwrites)
 
-        await interaction.response.send_message(f"<a:Strzalka3:1539590864228061284> Stworzono ticket! Idź do: {ticket_channel.mention}", ephemeral=True)
+        await interaction.response.send_message(f"✅ Stworzono ticket! Idź do: {ticket_channel.mention}", ephemeral=True)
 
         mention_role = ticket_role.mention if ticket_role else "@tickety"
         await ticket_channel.send(f"{mention_role} {user.mention}")
 
         embed = discord.Embed(
             description=f"```ansi\n\u001b[1;37m❓ ┃ PYTANIE\u001b[0m\n```\n"
-                        f"> **<a:Strzalka3:1539590864228061284>︲Treść pytania:**\n{self.pytanie.value}\n\n"
-                        f"> <a:Strzalka3:1539590864228061284>︲ Administracja zaraz się Tobą zajmie.",
+                        f"> **💬︲Treść pytania:**\n{self.pytanie.value}\n\n"
+                        f"> ✋🏻︲ Administracja zaraz się Tobą zajmie.",
             color=discord.Color.from_rgb(52, 152, 219)
         )
         embed.set_footer(text="© 2026 PAZDAN COMMUNITY × Pytanie")
@@ -185,7 +185,7 @@ class CloseTicketView(discord.ui.View):
 
     @discord.ui.button(label="Zamknij ticket", style=discord.ButtonStyle.red, custom_id="close_ticket_btn")
     async def close_ticket(self, interaction: discord.Interaction, button: discord.ui.Button):
-        await interaction.response.send_message("<a:Strzalka3:1539590864228061284> Zamykanie ticketa za 5 sekund...")
+        await interaction.response.send_message("⏰ Zamykanie ticketa za 5 sekund...")
         await asyncio.sleep(5)
         try:
             await interaction.channel.delete()
@@ -230,9 +230,9 @@ async def setup_verif(interaction: discord.Interaction):
     
     tekst_verif = (
         "```ansi\n\u001b[1;37m✅ PAZDAN COMMUNITY × WERYFIKACJA\u001b[0m\n```\n"
-        "> <a:Strzalka2:1539571409599070218>︲ Dostęp do wszystkich kanałów serwera **PAZDAN COMMUNITY**,\n"
-        "> <a:Strzalka2:1539571409599070218>︲ uzyskasz po kliknięciu zielonego przycisku poniżej.\n\n"
-        "> <a:Strzalka2:1539571409599070218>︲Pamiętaj o przestrzeganiu regulaminu. Życzymy miłego pobytu!"
+        "> 🟢︲ Dostęp do wszystkich kanałów serwera **PAZDAN COMMUNITY**,\n"
+        "> 🟢︲ uzyskasz po kliknięciu zielonego przycisku poniżej.\n\n"
+        "> ❗︲Pamiętaj o przestrzeganiu regulaminu. Życzymy miłego pobytu!"
     )
     
     embed = discord.Embed(description=tekst_verif, color=discord.Color.from_rgb(119, 178, 85))
@@ -271,8 +271,8 @@ async def ticket_setup(interaction: discord.Interaction):
     
     tekst_ticket = (
         "```ansi\n\u001b[1;37m🎫 PAZDAN COMMUNITY × STWÓRZ TICKETA\u001b[0m\n```\n"
-        "> <a:Strzalka3:1539590864228061284>︲ Masz jakieś **pytanie** do administracji lub potrzebujesz **pomocy**?\n\n"
-        "> <a:Strzalka3:1539590864228061284>︲ Rozwiń poniższą **listę** i wybierz odpowiedni powód zgłoszenia!"
+        "> ❔︲ Masz jakieś **pytanie** do administracji lub potrzebujesz **pomocy**?\n\n"
+        "> 📃︲ Rozwiń poniższą **listę** i wybierz odpowiedni powód zgłoszenia!"
     )
     
     embed = discord.Embed(description=tekst_ticket, color=discord.Color.from_rgb(52, 152, 219))
@@ -294,11 +294,9 @@ async def on_member_join(member):
 
     tekst_powitania = (
         "```ansi\n\u001b[1;37m🛬 PAZDAN COMMUNITY × PRZYLOTY\u001b[0m\n```\n"
-        f"> <a:Strzalka3:1539590864228061284>︲**ᴡɪᴛᴀᴍʏ ɴᴀ sᴇʀᴡᴇʀᴢᴇ, {member.mention}!**\n"
+        f"> ❕︲**ᴡɪᴛᴀᴍʏ ɴᴀ sᴇʀᴡᴇʀᴢᴇ, {member.mention}!**\n"
         f"Cieszymy się, że do nas dołączyłeś. Jesteś naszym **{liczba_czlonkow}** użytkownikiem!\n"
-        f"> <a:Strzalka3:1539590864228061284>︲**ᴋʀᴏᴋ ᴅᴏ ʀᴏᴢɢʀʏᴡᴋɪ:**\n"
-        f"Aby uzyskać pełen dostęp do serwera, koniecznie przejdź na strefę weryfikacji!\n\n"
-        f"> <a:Strzalka4:1540979104625594453>︲Zapoznaj się również z naszym regulaminem! Miłej zabawy!"
+        f"> ❕︲Zapoznaj się z naszym regulaminem! Miłej zabawy!"
     )
 
     embed = discord.Embed(
